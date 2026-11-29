@@ -181,3 +181,8 @@ alias installfile="${${:-$HOME/.zshrc}:A:h}/linux/installfile.sh"
 
 # Added by Antigravity CLI installer
 export PATH="/home/vtzy/.local/bin:$PATH"
+
+# Claude Code: 2 accounts, each in its own config dir (login, history, memory)
+# claude1 = default ~/.claude, claude2 = ~/.claude-acc2. Shared settings: dotfiles/claude/
+alias claude1='claude'
+alias claude2='CLAUDE_CONFIG_DIR=$HOME/.claude-acc2 claude'

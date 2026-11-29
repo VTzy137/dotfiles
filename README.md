@@ -53,7 +53,7 @@ Already have the repo:
 | vim / neovim | editors and their plugins (`lazy-lock.json` pins nvim plugin versions) | on |
 | node | nvm, Node LTS, corepack | on |
 | codex | OpenAI Codex CLI (`codex`) | on |
-| claude | Claude Code CLI (`claude`), official native installer | on |
+| claude | Claude Code CLI (`claude`), official native installer. Two account profiles: `claude1` (`~/.claude`) and `claude2` (`~/.claude-acc2`), both linked to `claude/settings.json`; profile 2 shares profile 1's skills. Sign in with `/login` in each | on |
 | shopify | Shopify CLI | off |
 | vscode / cursor / antigravity | the editor plus linked settings and keybindings; antigravity also adds the `agy` command (there is no separate agy CLI; it comes with the editor) | cursor and antigravity on |
 | fonts | FiraCode Nerd Font | on |
