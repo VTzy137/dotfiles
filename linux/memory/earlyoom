@@ -1,0 +1,6 @@
+# /etc/default/earlyoom (installed by setup/modules/03-memory.sh)
+# Kill the biggest process when free RAM < 5% and free swap < 10%, before the
+# desktop freezes. -n sends a desktop notice, -r 3600 logs memory once an hour.
+# Names are /proc/PID/comm (15 chars max). No spaces or backslashes: systemd
+# splits $EARLYOOM_ARGS on spaces, so "." stands in for a space.
+EARLYOOM_ARGS="-m 5 -s 10 -r 3600 -n --avoid ^(gnome-shell|Xwayland|Xorg|systemd|sshd|mutter-x11-fram)$ --prefer ^(Web.Content|Isolated.Web.Co|chrome|code|cursor|node|java|electron)$"

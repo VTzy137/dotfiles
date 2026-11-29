@@ -44,6 +44,7 @@ Already have the repo:
 | Module | What it does | Default answer |
 | --- | --- | --- |
 | base | apt packages in `packages/apt.txt` | on |
+| memory | stops RAM freezes: `earlyoom` kills the biggest app when free RAM drops under 5% (prefers browser tabs, editors, node; replaces `systemd-oomd`, which reacts too late), zram swap (half of RAM, zstd), and Magic SysRq on so `Alt+PrtSc+F` kills the biggest process if it still freezes. Files in `linux/memory/` are copied into `/etc` | on |
 | git-identity | `[you type]` git name and email into `~/.gitconfig.local` | on |
 | dotfiles | links `.zshrc .bashrc .vimrc .gitconfig .lessfilter .prettierrc .config/nvim`, adds `crontab` lines | on |
 | ssh-github | `[you type]` SSH key + `~/.ssh/config`, shows the key, waits until GitHub accepts it, switches this repo's remote to SSH | on |
