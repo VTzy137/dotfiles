@@ -165,7 +165,7 @@ export NVM_DIR="$HOME/.nvm"
 export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 alias q='exit'
-alias emulator=~/Android/Sdk/emulator/emulator
+alias emulator=~/development/android-sdk/emulator/emulator.
 if [ -d "$HOME/Documents/flutter/flutter/bin" ]; then
     export PATH="$PATH:$HOME/Documents/flutter/flutter/bin"
     alias flutter="$HOME/Documents/flutter/flutter/bin/flutter"

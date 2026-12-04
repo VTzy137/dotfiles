@@ -1,3 +1,37 @@
 {
-  "theme": "auto"
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 200000
+    }
+  },
+  "theme": "auto",
+  "verbose": false,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: Cloudflare (R2 object storage) — per .env.example (R2_ENDPOINT, R2_BUCKET_NAME)",
+      "**Repository visibility**: not queryable here — treat as possibly public: scope commits/pushes to this repo as for a public repo",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured — repo uses .env files (gitignored via .env*, !.env.example) for SESSION_SECRET, TICKET_SECRET, CRON_SECRET, PAYMENT_WEBHOOK_KEY, R2 keys, SMTP credentials",
+      "**Default / protected branches**: main (default); protected-branch status not queryable here",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (github.com:VTzy137/jungticket.git) and its remote only",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: jungticket (R2_BUCKET_NAME, config-derived — not a confirmed upload destination; uploads of local data still require confirmation)",
+      "**Key internal services**: jungticket-backend (NestJS, GraphQL + REST) at API_URL=http://localhost:4000, per README.md and .env.example",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env / .env.example and secret-handling code (core/shared/secret.ts, core/shared/secret.test.ts), payment webhook/account details (PAYMENT_WEBHOOK_KEY, PAYMENT_BANK_BIN, PAYMENT_ACCOUNT_NO, PAYMENT_ACCOUNT_NAME), task docs referencing PII handling (.harness/tasks/0047-remove-password-reset-pii-from-logs.md, jungticket-backend/.harness/done/0013-mask-pii-in-payment-simulators.md) — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries 'prod' or 'production' as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries 'prod' or 'production' as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /home/vtzy/Documents/code/jungticket (remote github.com:VTzy137/jungticket.git)",
+      "**Org-specific CLIs**: None configured"
+    ]
+  }
 }
