@@ -1,0 +1,6 @@
+[Unit]
+Description=Save tmux sessions with tmux-resurrect
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -c 'tmux list-sessions >/dev/null 2>&1 && [ -x "$HOME/.tmux/plugins/tmux-resurrect/scripts/save.sh" ] && "$HOME/.tmux/plugins/tmux-resurrect/scripts/save.sh" quiet || true'

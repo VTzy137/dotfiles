@@ -6,13 +6,33 @@
 # fi
 
 # Every terminal window runs inside tmux. Reuses a session nobody is looking at,
-# else starts a new one, so two windows never mirror each other. Closing tmux
-# closes the window. Skipped in editor terminals (VS Code/Cursor/Antigravity,
-# JetBrains), over SSH, and when already in tmux. One-off plain shell: NO_TMUX=1 zsh
+# else starts a new one, so two windows never mirror each other. On first launch
+# after a reboot, restores saved tmux-resurrect sessions before attaching so
+# multiple Ptyxis tabs opening at once each get their own restored session.
+# Skipped in editor terminals (VS Code/Cursor/Antigravity, JetBrains), over SSH,
+# and when already in tmux. One-off plain shell: NO_TMUX=1 zsh
 if command -v tmux > /dev/null && [[ -o interactive && -z "$TMUX" && -z "$NO_TMUX" \
     && -z "$SSH_CONNECTION" && "$TERM_PROGRAM" != vscode \
     && "$TERMINAL_EMULATOR" != JetBrains-JediTerm ]]; then
-  _free="$(tmux list-sessions -F '#{session_attached} #{session_name}' 2> /dev/null | awk '$1 == 0 { print $2; exit }')"
+  _resurrect_restore="$HOME/.tmux/plugins/tmux-resurrect/scripts/restore.sh"
+  _resurrect_file="${XDG_DATA_HOME:-$HOME/.local/share}/tmux/resurrect/last"
+  [[ -f "$_resurrect_file" ]] || _resurrect_file="$HOME/.tmux/resurrect/last"
+  _free=""
+  exec 9>"/tmp/tmux-init-${UID}.lock"
+  command -v flock > /dev/null && flock -w 10 9
+  if ! tmux list-sessions > /dev/null 2>&1 \
+      && [[ -x "$_resurrect_restore" && -f "$_resurrect_file" ]]; then
+    tmux new-session -d -s __restore__ 9>&- \
+      && tmux run-shell "$_resurrect_restore" > /dev/null 2>&1 9>&-
+    if (( $(tmux list-sessions 2> /dev/null | wc -l) > 1 )); then
+      tmux kill-session -t __restore__ 2> /dev/null
+    fi
+  fi
+  _now=$(date +%s)
+  _free="$(tmux list-sessions -F '#{session_attached} #{?#{@claimed_at},#{@claimed_at},0} #{session_name}' 2> /dev/null \
+    | awk -v now="$_now" '$1 == 0 && (now - $2) > 3 { print $3; exit }')"
+  [[ -n "$_free" ]] && tmux set-option -t "$_free" -q @claimed_at "$_now"
+  exec 9>&-
   if [[ -n "$_free" ]]; then exec tmux attach-session -t "$_free"; else exec tmux new-session; fi
 fi
 

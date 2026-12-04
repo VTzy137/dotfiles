@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically save tmux sessions with tmux-resurrect
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=tmux-resurrect-save.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Save tmux sessions before logout or reboot
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/true
+ExecStop=/usr/bin/bash -c 'tmux list-sessions >/dev/null 2>&1 && [ -x "$HOME/.tmux/plugins/tmux-resurrect/scripts/save.sh" ] && "$HOME/.tmux/plugins/tmux-resurrect/scripts/save.sh" quiet || true'
+
+[Install]
+WantedBy=default.target
