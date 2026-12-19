@@ -16,6 +16,20 @@ Keys: `h`/`j`/`k`/`l` move a point (shown as the animated `dororo/dororo-alt.ani
 Only these keys are taken in normal mode; other shortcuts keep working.
 Skip apps by adding them to `ExcludeExe` at the top of `vimnav.ahk`.
 
+## Windows Terminal
+
+Links the Terminal's `settings.json` to `windows/terminal/settings.json`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File windows\installTerminal.ps1
+```
+
+The old file is moved to `settings.json.bak.<date>` first. A symlink needs Developer Mode or an admin shell; without it the file is copied, so changes made in Terminal won't reach the repo.
+
+What's in it: Pixegami colours, `Alt+Shift+J`/`L` split down/right, `Alt+J`/`K` move between panes, `Ctrl+C`/`V` copy/paste, opens maximized, and
+`"firstWindowPreference": "persistedLayoutAndContent"`, which reopens the last session (tabs, panes and their text) every time Terminal starts, even after a restart.
+For a fresh window each time, set it to `"defaultProfile"` (or `"persistedLayout"` to keep only tabs and panes).
+
 ## Dororo cursors
 
 Use the cursor set in `dororo/` (public domain, see `dororo/readme.txt`) as the mouse cursor:
